@@ -1,0 +1,241 @@
+:root {
+  color: #f8f8fb;
+  background: #000;
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.stage {
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(24px, 8vh, 80px) clamp(14px, 4vw, 48px);
+  background: #000;
+  place-items: end center;
+}
+
+.piano-shell {
+  position: relative;
+  width: min(72vw, 620px);
+  margin-bottom: clamp(52px, 14vh, 130px);
+}
+
+.waveform-panel {
+  --wave-color: #f8f8fb;
+
+  position: fixed;
+  top: 41svh;
+  left: 50%;
+  z-index: 0;
+  width: min(76vw, 760px);
+  height: clamp(126px, 21vh, 190px);
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.sine-visualizer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sine-guide {
+  fill: none;
+  stroke: rgb(255 255 255 / 16%);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.sine-wave {
+  fill: none;
+  filter: drop-shadow(0 0 12px var(--wave-color));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 7;
+  transition:
+    stroke 180ms ease,
+    filter 180ms ease;
+}
+
+.waveform-caption {
+  margin: -8px 0 0;
+  color: rgb(248 248 251 / 72%);
+  font-size: clamp(0.76rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgb(0 0 0 / 85%);
+}
+
+.piano-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 2.5vw, 24px) 12px;
+  border: 1px solid #eeeef7;
+  border-radius: 9px 9px 7px 7px;
+  background:
+    linear-gradient(180deg, #f0eef7 0%, #d7d4df 84%, #c5c1cd 100%);
+  box-shadow:
+    0 16px 28px rgb(0 0 0 / 60%),
+    inset 0 1px 0 rgb(255 255 255 / 85%),
+    inset 0 -5px 0 rgb(178 174 187 / 70%);
+}
+
+.piano-body::before {
+  position: absolute;
+  top: 10px;
+  right: clamp(14px, 2vw, 22px);
+  left: clamp(14px, 2vw, 22px);
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 42%);
+  content: '';
+}
+
+.piano-keys {
+  position: relative;
+  height: clamp(74px, 12vw, 104px);
+  margin-top: 11px;
+  border: 2px solid #9d9ca5;
+  background: #fcfcff;
+  box-shadow: inset 0 0 0 1px #e8e8ed;
+  touch-action: none;
+}
+
+.white-keys {
+  display: grid;
+  grid-template-columns: repeat(var(--white-key-count), minmax(0, 1fr));
+  height: 100%;
+}
+
+.black-keys {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.piano-key {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.piano-key--white {
+  position: relative;
+  height: 100%;
+  border-right: 1px solid #a9a8af;
+  border-radius: 0 0 4px 4px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 5%), transparent 13%, transparent 87%, rgb(0 0 0 / 5%)),
+    linear-gradient(180deg, #ffffff 0%, #f8f8fb 72%, #ededf3 100%);
+  box-shadow: inset 0 -5px 0 rgb(210 210 218 / 62%);
+  transition:
+    transform 90ms ease,
+    background 90ms ease,
+    box-shadow 90ms ease;
+}
+
+.piano-key--white:first-child {
+  border-left: 1px solid #c8c7ce;
+}
+
+.piano-key--white[data-pressed='true'] {
+  transform: translateY(5px);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 9%), transparent 16%, transparent 84%, rgb(0 0 0 / 8%)),
+    linear-gradient(180deg, #e7e7ee 0%, #f7f7fb 70%, #fafaff 100%);
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 14%);
+}
+
+.piano-key--black {
+  position: absolute;
+  top: -1px;
+  left: var(--black-key-left);
+  z-index: 2;
+  width: calc(100% / var(--white-key-count) * 0.58);
+  height: 61%;
+  border: 1px solid #111016;
+  border-radius: 0 0 4px 4px;
+  background:
+    linear-gradient(90deg, #2e2d35 0%, #111016 24%, #030306 54%, #26252b 100%);
+  box-shadow:
+    0 4px 5px rgb(0 0 0 / 40%),
+    inset 0 -5px 0 rgb(0 0 0 / 45%),
+    inset 2px 0 0 rgb(255 255 255 / 12%);
+  pointer-events: auto;
+  transform: translateX(-50%);
+  transition:
+    transform 90ms ease,
+    box-shadow 90ms ease;
+}
+
+.piano-key--black[data-pressed='true'] {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 60%),
+    inset 0 3px 6px rgb(0 0 0 / 64%);
+  transform: translateX(-50%) translateY(5px);
+}
+
+.piano-key:focus-visible {
+  outline: 3px solid #8fd8ff;
+  outline-offset: -3px;
+}
+
+@media (max-width: 620px) {
+  .stage {
+    padding-inline: 12px;
+  }
+
+  .piano-shell {
+    width: min(94vw, 520px);
+    margin-bottom: clamp(74px, 18vh, 126px);
+  }
+
+  .waveform-panel {
+    top: 38svh;
+    width: min(92vw, 560px);
+    height: clamp(112px, 19vh, 160px);
+  }
+
+  .piano-body {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piano-key,
+  .sine-wave {
+    transition: none;
+  }
+}
